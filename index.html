@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Font Lab · Browse</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./assets/app.js"></script>
+  <script type="module" src="./assets/image_search.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ldmc · Font Lab home"><span>^_^</span>ldmc<span class="brand-name">font lab</span></a>
+    <div class="searchbox"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder='Search fonts, name:"não cá", language:vietnamese…' autocomplete="off" spellcheck="false" role="combobox" aria-label="Search fonts and tags" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list"><kbd>/</kbd><div id="suggestions" role="listbox" hidden></div></div>
+    <nav><label class="ai-search-control"><input id="ai-search" type="checkbox" disabled><span data-ui="ai_search">AI search</span></label><button id="tab-browse" class="current" data-ui="browse">Browse</button><button id="tab-find-font" type="button">Find Font</button><button id="help-open" data-ui="guide">Search guide</button><select id="language" aria-label="Language"><option value="en">English</option><option value="vi">Tiếng Việt</option></select></nav>
+  </header>
+  <div class="shell">
+    <aside id="filters" aria-labelledby="filters-title" tabindex="-1"><div class="sidebar-title"><strong id="filters-title" data-ui="filters">Filters</strong><button id="reset" data-ui="reset">Reset all</button><button id="filters-close" class="overlay-close" aria-label="Close filters">×</button></div><p class="muted" id="filter-loading">Loading database…</p><div id="filter-groups"></div></aside>
+    <main>
+      <div class="title-row"><div><div class="eyebrow" data-ui="collection">THE FONT COLLECTION</div><h1><span id="fonts-title" data-ui="fonts">Fonts</span> <span id="total"></span></h1></div><button id="mobile-filters" aria-expanded="false" aria-controls="filters"><span data-ui="filters">Filters</span><span id="filter-count" hidden></span></button></div>
+      <div class="toolbar"><select id="sort" aria-label="Sort fonts"><option value="relevance" data-ui="relevance">Relevance</option><option value="name" data-ui="name_sort">Name A–Z</option><option value="family" data-ui="family_sort">Family A–Z</option></select><span id="active-query" class="muted"></span><div class="view-switch" aria-label="Layout"><button id="grid" aria-label="Grid view" aria-pressed="false">▦</button><button id="list" aria-label="List view" aria-pressed="true">☷</button></div><label class="preview-zoom" title="Preview image size"><span aria-hidden="true">−</span><input id="preview-zoom" type="range" min="40" max="200" step="5" value="100" aria-label="Preview image size"><span aria-hidden="true">+</span><output id="zoom-value">100%</output></label><label class="preview-control"><span>T</span><input id="preview-filter" placeholder="Filter visible fonts by name…" aria-label="Filter results by name"></label></div>
+      <p id="status" role="status" aria-live="polite">Loading exported database…</p>
+      <section id="find-font-panel" class="find-font-panel" hidden>
+        <div class="ff-head">
+          <div>
+            <h2>Find Font by Image (FontRec ONNX)</h2>
+            <p class="muted" id="ff-status">Click to load image model &amp; vector database (cached in IndexedDB).</p>
+          </div>
+          <div class="ff-actions">
+            <label class="ff-upload-btn"><input id="ff-file" type="file" accept="image/*" hidden>Upload Image (or Paste Ctrl+V)</label>
+            <select id="ff-key-select" aria-label="Vector key"><option value="__all__">All keys (best)</option></select>
+          </div>
+        </div>
+        <div class="ff-workspace">
+          <div class="ff-canvas-wrap">
+            <canvas id="ff-canvas"></canvas>
+            <p class="muted ff-hint">Drag on image to crop 1 line of text.</p>
+          </div>
+          <div class="ff-controls">
+            <label>Rotate: <span id="ff-rot-val">0°</span><input id="ff-rot" type="range" min="-45" max="45" step="1" value="0"></label>
+            <div class="ff-btn-row">
+              <button type="button" id="ff-rot-m90">↺ -90°</button>
+              <button type="button" id="ff-rot-p90">↻ +90°</button>
+              <button type="button" id="ff-reset-crop">Reset Crop</button>
+            </div>
+            <label class="ff-check"><input id="ff-thresh-on" type="checkbox"> Enable Threshold</label>
+            <label>Threshold: <span id="ff-thresh-val">128</span><input id="ff-thresh" type="range" min="0" max="255" step="1" value="128"></label>
+            <label class="ff-check"><input id="ff-invert" type="checkbox"> Invert (light text on dark bg)</label>
+            <div class="ff-preview-box">
+              <div class="muted" style="font-size:12px;margin-bottom:4px;">Processed Line (128px):</div>
+              <canvas id="ff-preview"></canvas>
+            </div>
+            <button type="button" id="ff-search-btn" class="ff-primary-btn" disabled>Find Matching Fonts</button>
+          </div>
+        </div>
+        <div id="ff-results" class="results"></div>
+      </section>
+      <div id="results" class="results"></div>
+      <button id="more" hidden data-ui="more">Load more fonts</button>
+      <footer>FONT LAB <span data-ui="footer">Built from your collection. Made to explore.</span></footer>
+    </main>
+  </div>
+  <div id="filter-backdrop" hidden aria-hidden="true"></div>
+  <div id="tag-tooltip" role="tooltip" hidden></div>
+  <dialog id="font-dialog" aria-labelledby="font-dialog-title"><form method="dialog" class="dialog-header"><h2 id="font-dialog-title"></h2><button class="close" aria-label="Close">×</button></form><div id="font-dialog-content"></div></dialog>
+  <dialog id="help"><form method="dialog"><button class="close" aria-label="Close search guide">×</button></form><h2>Find your type.</h2><p>All terms are combined with AND. Vietnamese accents are ignored.</p><dl><dt>nao ca</dt><dd>Fuzzy search across all exported text.</dd><dt>"não cá" · name:"nao ca"</dt><dd>Exact phrase; the second searches only the name.</dd><dt>-serif · - "display font"</dt><dd>Exclude a term or phrase, with or without a space after −.</dd><dt>italic · -italic</dt><dd>Boolean true / false. No token means no filter. Unknown values do not count as false.</dd><dt>language:vietnamese language:english</dt><dd>Match either selected language (OR within the same field).</dd><dt>metric:10..50</dt><dd>Inclusive slider range; normalized float levels are shown in the sidebar.</dd></dl><p>Tags and slider fields come from your exported database. Click a boolean repeatedly to cycle through true, false, and no filter.</p></dialog>
+</body></html>

@@ -1,0 +1,412 @@
+{
+  "name": "Tiếng Việt",
+  "ui": {
+    "browse": "Khám phá",
+    "guide": "Hướng dẫn tìm kiếm",
+    "filters": "Bộ lọc",
+    "reset": "Đặt lại tất cả",
+    "fonts": "Phông chữ",
+    "collection": "BỘ SƯU TẬP PHÔNG CHỮ",
+    "shape": "Hình dáng",
+    "other_measures": "Thông số khác",
+    "any": "Bất kỳ",
+    "relevance": "Liên quan",
+    "name_sort": "Tên A–Z",
+    "family_sort": "Họ font A–Z",
+    "search_placeholder": "Tìm phông chữ hoặc tag…",
+    "filter_names": "Lọc tên trong kết quả…",
+    "searching": "Đang tìm…",
+    "no_match": "Không tìm thấy font",
+    "try_less": "Thử bỏ tag, mở rộng slider hoặc giảm số từ.",
+    "more": "Xem thêm font",
+    "close": "Đóng",
+    "preview_missing": "Chưa có ảnh mẫu",
+    "no_preview": "Chưa export ảnh mẫu",
+    "reset_range": "Đặt lại khoảng",
+    "not_measured": "Chưa đo",
+    "levels": "bậc",
+    "original": "giá trị gốc",
+    "light": "Mảnh",
+    "heavy": "Đậm",
+    "high": "Cao",
+    "even": "Đều",
+    "small": "Nhỏ",
+    "large": "Lớn",
+    "narrow": "Hẹp",
+    "wide": "Rộng",
+    "font_details": "Thông tin phông chữ",
+    "true": "Đúng",
+    "false": "Sai",
+    "name": "Tên",
+    "family": "Họ font",
+    "style": "Kiểu",
+    "author": "Tác giả",
+    "desc": "Mô tả",
+    "tags": "Các tag",
+    "metrics": "Thông số đo",
+    "attributes": "thuộc tính",
+    "shown": "đang hiện",
+    "match": "khớp tìm kiếm",
+    "terms": "điều kiện tìm kiếm",
+    "tag_help": "Lọc theo thuộc tính này trong database.",
+    "all_terms": "Các trường kết hợp bằng AND. Các lựa chọn trong cùng trường kết hợp bằng OR. Không phân biệt dấu tiếng Việt.",
+    "guide_title": "Tìm đúng kiểu chữ.",
+    "guide_fuzzy": "Tìm mờ trên toàn bộ text đã export.",
+    "guide_exact": "Tìm cụm chính xác; name: chỉ tìm trong tên.",
+    "guide_exclude": "Loại trừ từ hoặc cụm; có thể có khoảng trắng sau dấu trừ.",
+    "guide_bool": "Bool đúng / sai; chưa biết không phải sai. Không có token nghĩa là không lọc.",
+    "guide_multi": "Khớp một trong các ngôn ngữ đã chọn (OR trong cùng tag).",
+    "guide_range": "Khoảng bậc slider gồm hai đầu; float và Proportion chỉ chuẩn hóa khi export.",
+    "guide_note": "Tên tag có thể đổi ngôn ngữ; key và bộ lọc database luôn bằng tiếng Anh.",
+    "footer": "Từ bộ sưu tập của bạn. Sẵn sàng khám phá.",
+    "preview_size": "Kích thước ảnh mẫu",
+    "ai_search": "Tìm kiếm AI",
+    "loading_ai": "Đang tải model AI…",
+    "suggest_edit": "Góp ý chỉnh sửa",
+    "ai_unavailable": "Tạo và export vector tìm kiếm trong Font Lab trước.",
+    "ai_help": "Embedding văn bản cục bộ; lần đầu cần tải model đa ngôn ngữ dung lượng lớn.",
+    "guide_ai": "AI search embedding văn bản tự do dương cục bộ bằng E5-large. Tag, khoảng số, cụm ngoặc kép, trường có scope và loại trừ vẫn lọc theo rule cũ. Lần đầu cần tải model.",
+    "download": "Tải font",
+    "edit": "Chỉnh sửa",
+    "explain": "Giải thích bộ lọc",
+    "preview_large": "Ảnh mẫu lớn",
+    "preview_compact": "Ảnh mẫu gọn",
+    "grid_view": "Dạng lưới",
+    "list_view": "Dạng danh sách"
+  },
+  "attributes": {
+    "all_cap": {
+      "label": "Toàn chữ hoa",
+      "description": [
+        "Kiểu chữ mang hình dáng chữ hoa, tạo cảm giác nổi bật và dứt khoát."
+      ]
+    },
+    "monospace": {
+      "label": "Đơn cách",
+      "description": [
+        "Mức độ đồng đều về bề rộng hình dáng các chữ, tạo nhịp chữ đều đặn hoặc đa dạng."
+      ]
+    },
+    "spacing": {
+      "label": "Liên kết ký tự",
+      "description": [
+        "Mối liên kết giữa các chữ: nối liền, nối theo cụm hoặc đứng tách rời."
+      ]
+    },
+    "proportion": {
+      "label": "Tỷ lệ ngang",
+      "description": [
+        "Dáng chữ hẹp hay rộng theo chiều ngang."
+      ]
+    },
+    "x_height_ratio": {
+      "label": "Chiều cao x",
+      "description": [
+        "Độ lớn của thân chữ thường trong tương quan với chữ hoa."
+      ]
+    },
+    "stroke_radius": {
+      "label": "Độ đậm",
+      "description": [
+        "Độ dày của nét chữ, từ thanh mảnh đến đậm chắc."
+      ]
+    },
+    "contrast_ratio": {
+      "label": "Tương phản",
+      "description": [
+        "Mức chênh lệch giữa nét thanh và nét đậm trong cùng kiểu chữ."
+      ]
+    },
+    "contrast_gradient": {
+      "label": "Biến thiên tương phản",
+      "description": [
+        "Cách độ dày nét chuyển từ thanh sang đậm: mềm mại, từ từ hay nhanh và đột ngột."
+      ]
+    },
+    "language": {
+      "label": "Hệ chữ & ngôn ngữ",
+      "description": [
+        "Các ngôn ngữ và hệ chữ mà font hỗ trợ."
+      ]
+    },
+    "cap_height": {
+      "label": "Chiều cao chữ hoa",
+      "description": [
+        "Độ vươn cao của chữ hoa, góp phần tạo tương quan giữa chữ hoa và chữ thường."
+      ]
+    },
+    "font_class": {
+      "label": "Nhóm kiểu chữ",
+      "description": [
+        "Nhóm phong cách tổng thể của font, như chữ thông dụng, viết tay, trang trí hoặc ký hiệu."
+      ]
+    },
+    "serif_type": {
+      "label": "Kiểu chân chữ",
+      "description": [
+        "Chữ có chân nhô ở đầu nét hay có dáng không chân gọn gàng."
+      ]
+    },
+    "slant": {
+      "label": "Độ nghiêng",
+      "description": [
+        "Dáng chữ đứng thẳng hay nghiêng, ảnh hưởng đến cảm giác tĩnh hoặc chuyển động."
+      ]
+    },
+    "a_terminal": {
+      "label": "Đầu nét chữ A",
+      "description": [
+        "Hướng và dáng kết thúc nét ở chân chữ A."
+      ]
+    },
+    "sans_terminal": {
+      "label": "Đầu nét sans-serif",
+      "description": [
+        "Hình dáng đầu nét của chữ không chân: vuông, bo tròn, vát hoặc thuôn."
+      ]
+    },
+    "sans_terminal_bulge": {
+      "label": "Phình đầu nét sans-serif",
+      "description": [
+        "Đầu nét chữ không chân có dáng phình hoặc nở rộng."
+      ]
+    },
+    "serif_baseline": {
+      "label": "Đáy chân chữ",
+      "description": [
+        "Hình dáng mặt đáy chân chữ, như phẳng đều hoặc lõm nâng ở giữa."
+      ]
+    },
+    "serif_balance": {
+      "label": "Cân bằng chân chữ",
+      "description": [
+        "Sự cân bằng của phần chân nhô sang hai bên thân chữ."
+      ]
+    },
+    "serif_transition": {
+      "label": "Chuyển tiếp chân chữ",
+      "description": [
+        "Tính đối xứng của vùng chuyển tiếp giữa thân chữ và hai phía chân chữ."
+      ]
+    },
+    "serif_weight": {
+      "label": "Độ dày chân chữ",
+      "description": [
+        "Chân chữ mang dáng thanh mảnh hay dày chắc so với thân chữ."
+      ]
+    },
+    "serif_join": {
+      "label": "Chỗ nối chân chữ",
+      "description": [
+        "Dáng nối giữa thân và chân chữ: mềm cong, thẳng hoặc gấp góc."
+      ]
+    },
+    "serif_end": {
+      "label": "Đầu chân chữ",
+      "description": [
+        "Hình dáng đầu ngoài của chân chữ, như tròn, vuông hoặc tam giác."
+      ]
+    },
+    "wrapping": {
+      "label": "Nét vòng bao",
+      "description": [
+        "Các nét vòng hoặc đuôi uốn bao quanh hình dáng chữ, tạo sắc thái trang trí."
+      ]
+    },
+    "l_loop": {
+      "label": "Vòng chữ l",
+      "description": [
+        "Dáng vòng ở phần trên của chữ l thường: vòng hở, vòng kín hoặc không có vòng."
+      ]
+    },
+    "tool_kind": {
+      "label": "Dáng dụng cụ viết",
+      "description": [
+        "Sắc thái nét gợi liên tưởng đến dụng cụ viết như ngòi bút, cọ hoặc nét khắc."
+      ]
+    },
+    "letterform_shape": {
+      "label": "Dáng chữ",
+      "description": [
+        "Phong cách cấu trúc hình dáng chữ: Roman, cursive (viết tay) hoặc blackletter."
+      ]
+    },
+    "o_close": {
+      "label": "Chữ o khép kín",
+      "description": [
+        "Đường bao chữ o có dáng khép kín hay mở ra ngoài bằng một khe hở."
+      ]
+    },
+    "a_circle": {
+      "label": "Cấu trúc chữ a",
+      "description": [
+        "Cấu trúc chữ a thường: một tầng, hai tầng hoặc mang dáng chữ A hoa."
+      ]
+    },
+    "stroke_outline": {
+      "label": "Đường viền nét",
+      "description": [
+        "Đặc điểm đường viền nét chữ: thẳng gọn, gấp góc hoặc uốn cong."
+      ]
+    },
+    "textured_fill": {
+      "label": "Bề mặt nét có texture",
+      "description": [
+        "Bề mặt bên trong nét có vân, hạt hoặc độ loang, tạo cảm giác chất liệu."
+      ]
+    },
+    "split_letters": {
+      "label": "Ký tự bị chia nét",
+      "description": [
+        "Những khoảng cắt hoặc ngắt có chủ ý chia hình chữ thành các phần."
+      ]
+    },
+    "horizontal_wobble": {
+      "label": "Nghiêng không đều",
+      "description": [
+        "Sự thay đổi độ nghiêng giữa các chữ, tạo nhịp điệu tự nhiên hoặc tinh nghịch."
+      ]
+    },
+    "vertical_wobble": {
+      "label": "Baseline không đều",
+      "description": [
+        "Sự lên xuống của các chữ quanh đường cơ sở, tạo cảm giác nhún nhảy."
+      ]
+    },
+    "emotional_description": {
+      "label": "Mô tả cảm xúc",
+      "description": [
+        "Ấn tượng và sắc thái cảm xúc mà phong cách chữ gợi lên."
+      ]
+    }
+  },
+  "options": {
+    "font_class": {
+      "latin": "Latin",
+      "handwriting": "Viết tay",
+      "deco": "Trang trí",
+      "symbol": "Ký hiệu"
+    },
+    "serif_type": {
+      "sans_serif": "Không chân",
+      "serif": "Có chân"
+    },
+    "slant": {
+      "upright": "Đứng",
+      "slanted": "Nghiêng"
+    },
+    "a_terminal": {
+      "baseline_parallel": "Song song baseline",
+      "stroke_perpendicular": "Vuông góc với nét",
+      "other": "Khác"
+    },
+    "sans_terminal": {
+      "bevel_up": "Vát lên",
+      "bevel_down": "Vát xuống",
+      "tapered": "Thuôn nhỏ",
+      "perpendicular": "Vuông góc",
+      "rounded": "Bo tròn",
+      "other": "Khác"
+    },
+    "sans_terminal_bulge": {},
+    "serif_baseline": {
+      "flat": "Phẳng",
+      "raised_center": "Nâng giữa",
+      "other": "Khác"
+    },
+    "serif_balance": {
+      "balanced": "Cân bằng",
+      "unbalanced": "Lệch"
+    },
+    "serif_transition": {
+      "symmetric": "Đối xứng",
+      "asymmetric": "Bất đối xứng"
+    },
+    "serif_weight": {
+      "thin": "Mảnh",
+      "thick": "Dày"
+    },
+    "serif_join": {
+      "curved": "Cong",
+      "straight": "Thẳng",
+      "angular": "Gấp góc"
+    },
+    "serif_end": {
+      "rounded": "Bo tròn",
+      "square": "Vuông",
+      "triangular": "Tam giác"
+    },
+    "wrapping": {
+      "none": "Không",
+      "partial": "Một phần",
+      "almost_complete": "Gần trọn vòng",
+      "excess": "Quá vòng"
+    },
+    "l_loop": {
+      "open": "Hở",
+      "closed": "Kín",
+      "none": "Không"
+    },
+    "tool_kind": {
+      "flat_nib": "Ngòi dẹt",
+      "pressure_point": "Ngòi nhọn nhấn lực",
+      "engraved": "Khắc",
+      "ball": "Bút bi",
+      "brush": "Cọ",
+      "rough": "Thô",
+      "felt_tip": "Bút dạ",
+      "wild_brush": "Cọ phóng khoáng",
+      "no_fit": "Không phù hợp"
+    },
+    "letterform_shape": {
+      "roman": "Roman",
+      "cursive": "Cursive",
+      "blackletter": "Blackletter",
+      "no_fit": "Không phù hợp"
+    },
+    "o_close": {},
+    "a_circle": {
+      "capital_like": "Giống chữ hoa",
+      "single_storey": "Một tầng",
+      "double_storey": "Hai tầng"
+    },
+    "stroke_outline": {
+      "straight": "Thẳng",
+      "angular": "Gấp góc",
+      "curved": "Cong"
+    },
+    "textured_fill": {},
+    "split_letters": {},
+    "horizontal_wobble": {},
+    "vertical_wobble": {},
+    "emotional_description": {},
+    "spacing": {
+      "connected": "Nối liền",
+      "clustered": "Nối theo cụm",
+      "separate": "Tách rời",
+      "separatex2": "Tách nhiều thành phần"
+    },
+    "language": {
+      "english": "Tiếng Anh",
+      "vietnamese": "Tiếng Việt",
+      "japanese": "Tiếng Nhật",
+      "chinese": "Tiếng Trung",
+      "korean": "Tiếng Hàn",
+      "french": "Tiếng Pháp",
+      "german": "Tiếng Đức",
+      "spanish": "Tiếng Tây Ban Nha",
+      "portuguese": "Tiếng Bồ Đào Nha",
+      "italian": "Tiếng Ý",
+      "dutch": "Tiếng Hà Lan",
+      "polish": "Tiếng Ba Lan",
+      "czech": "Tiếng Séc",
+      "turkish": "Tiếng Thổ Nhĩ Kỳ",
+      "russian": "Tiếng Nga",
+      "ukrainian": "Tiếng Ukraina",
+      "greek": "Tiếng Hy Lạp",
+      "arabic": "Tiếng Ả Rập",
+      "hebrew": "Tiếng Do Thái",
+      "thai": "Tiếng Thái"
+    }
+  }
+}

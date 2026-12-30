@@ -1,0 +1,412 @@
+{
+  "name": "English",
+  "ui": {
+    "browse": "Browse",
+    "guide": "Search guide",
+    "filters": "Filters",
+    "reset": "Reset all",
+    "fonts": "Fonts",
+    "collection": "THE FONT COLLECTION",
+    "shape": "Shape",
+    "other_measures": "Other measurements",
+    "any": "Any",
+    "relevance": "Relevance",
+    "name_sort": "Name A–Z",
+    "family_sort": "Family A–Z",
+    "search_placeholder": "Search fonts or tags…",
+    "filter_names": "Filter results by name…",
+    "searching": "Searching…",
+    "no_match": "No matching fonts",
+    "try_less": "Try removing a tag, widening a slider, or using fewer words.",
+    "more": "Load more fonts",
+    "close": "Close",
+    "preview_missing": "Preview unavailable",
+    "no_preview": "No preview exported",
+    "reset_range": "Reset range",
+    "not_measured": "Not measured",
+    "levels": "levels",
+    "original": "original",
+    "light": "Light",
+    "heavy": "Heavy",
+    "high": "High",
+    "even": "Even",
+    "small": "Small",
+    "large": "Large",
+    "narrow": "Narrow",
+    "wide": "Wide",
+    "font_details": "Font details",
+    "true": "True",
+    "false": "False",
+    "name": "Name",
+    "family": "Family",
+    "style": "Style",
+    "author": "Author",
+    "desc": "Description",
+    "tags": "Tags",
+    "metrics": "Measurements",
+    "attributes": "attributes",
+    "shown": "shown",
+    "match": "match your search",
+    "terms": "search terms",
+    "tag_help": "Filter by this database attribute.",
+    "all_terms": "Different fields combine with AND. Choices within one field combine with OR. Accents are ignored.",
+    "guide_title": "Find your type.",
+    "guide_fuzzy": "Fuzzy search all exported text.",
+    "guide_exact": "Exact phrase; name: searches only the name.",
+    "guide_exclude": "Exclude a term or phrase; a space after the minus is allowed.",
+    "guide_bool": "Boolean true / false; unknown is not false. No token means no filter.",
+    "guide_multi": "Match either selected language (OR within the same field).",
+    "guide_range": "Inclusive slider levels; float and Proportion values are normalized only on export.",
+    "guide_note": "Tag labels may be localized; database keys and search filters stay in English.",
+    "footer": "Built from your collection. Made to explore.",
+    "preview_size": "Preview image size",
+    "ai_search": "AI search",
+    "loading_ai": "Loading AI model…",
+    "suggest_edit": "Suggest a correction",
+    "ai_unavailable": "Build and export search vectors in Font Lab first.",
+    "ai_help": "Embed free text locally; the first use downloads a large multilingual model.",
+    "guide_ai": "AI search embeds positive free text locally with E5-large. Tags, ranges, quoted phrases, scoped fields and exclusions keep their existing filter rules. First use downloads the model.",
+    "download": "Download",
+    "edit": "Edit",
+    "explain": "About this filter",
+    "preview_large": "Large previews",
+    "preview_compact": "Compact previews",
+    "grid_view": "Grid view",
+    "list_view": "List view"
+  },
+  "attributes": {
+    "all_cap": {
+      "label": "All caps",
+      "description": [
+        "Letterforms with an uppercase appearance, giving text a prominent, assertive character."
+      ]
+    },
+    "monospace": {
+      "label": "Monospace",
+      "description": [
+        "How uniform the visible widths of letterforms are, shaping a steady or varied visual rhythm."
+      ]
+    },
+    "spacing": {
+      "label": "Spacing",
+      "description": [
+        "How letters connect: continuous connections, connected clusters, or separate forms."
+      ]
+    },
+    "proportion": {
+      "label": "Proportion",
+      "description": [
+        "How narrow or wide the letterforms appear."
+      ]
+    },
+    "x_height_ratio": {
+      "label": "x-height",
+      "description": [
+        "The visual size of lowercase bodies relative to capitals."
+      ]
+    },
+    "stroke_radius": {
+      "label": "Weight",
+      "description": [
+        "The visual thickness of strokes, from light and delicate to heavy and bold."
+      ]
+    },
+    "contrast_ratio": {
+      "label": "Contrast",
+      "description": [
+        "The difference between thin and thick strokes within the letterforms."
+      ]
+    },
+    "contrast_gradient": {
+      "label": "Contrast gradient",
+      "description": [
+        "How stroke thickness shifts from thin to thick: gradually and smoothly or abruptly."
+      ]
+    },
+    "language": {
+      "label": "Script & language",
+      "description": [
+        "The languages and writing systems supported by the font."
+      ]
+    },
+    "cap_height": {
+      "label": "Capital height",
+      "description": [
+        "The height of capitals and their visual relationship with lowercase letters."
+      ]
+    },
+    "font_class": {
+      "label": "Font Class",
+      "description": [
+        "The overall style category, such as conventional lettering, handwriting, decorative forms, or symbols."
+      ]
+    },
+    "serif_type": {
+      "label": "Serif Type",
+      "description": [
+        "Whether letterforms have projecting serifs or a clean sans-serif appearance."
+      ]
+    },
+    "slant": {
+      "label": "Slant",
+      "description": [
+        "An upright or slanted stance, contributing to a still or dynamic impression."
+      ]
+    },
+    "a_terminal": {
+      "label": "A Terminal",
+      "description": [
+        "The direction and shape of stroke endings at the feet of A."
+      ]
+    },
+    "sans_terminal": {
+      "label": "Sans Terminal",
+      "description": [
+        "The shape of sans-serif stroke endings: square, rounded, angled, or tapered."
+      ]
+    },
+    "sans_terminal_bulge": {
+      "label": "Sans Terminal Bulge",
+      "description": [
+        "A swollen or flared appearance at sans-serif stroke endings."
+      ]
+    },
+    "serif_baseline": {
+      "label": "Serif Baseline",
+      "description": [
+        "The underside shape of a serif, such as a flat base or a raised center."
+      ]
+    },
+    "serif_balance": {
+      "label": "Serif Balance",
+      "description": [
+        "The visual balance of serif extensions on either side of the stem."
+      ]
+    },
+    "serif_transition": {
+      "label": "Serif Transition",
+      "description": [
+        "The symmetry of transitions between the stem and the two sides of its serif."
+      ]
+    },
+    "serif_weight": {
+      "label": "Serif Weight",
+      "description": [
+        "How delicate or substantial the serifs appear relative to the main stems."
+      ]
+    },
+    "serif_join": {
+      "label": "Serif Join",
+      "description": [
+        "The stem-to-serif connection: curved, straight, or angular."
+      ]
+    },
+    "serif_end": {
+      "label": "Serif End",
+      "description": [
+        "The outer shape of serif tips, such as rounded, square, or triangular."
+      ]
+    },
+    "wrapping": {
+      "label": "Wrapping",
+      "description": [
+        "Loops or sweeping tails that wrap around letterforms and add decoration."
+      ]
+    },
+    "l_loop": {
+      "label": "L Loop",
+      "description": [
+        "The loop at the top of lowercase l: open, closed, or absent."
+      ]
+    },
+    "tool_kind": {
+      "label": "Tool Kind",
+      "description": [
+        "The stroke character associated with tools such as pen nibs, brushes, or engraving."
+      ]
+    },
+    "letterform_shape": {
+      "label": "Letterform Shape",
+      "description": [
+        "The letterform style: Roman, cursive, or blackletter."
+      ]
+    },
+    "o_close": {
+      "label": "O Close",
+      "description": [
+        "Whether the outline of lowercase o is closed or opens to the outside through a gap."
+      ]
+    },
+    "a_circle": {
+      "label": "A Circle",
+      "description": [
+        "The structure of lowercase a: single-storey, double-storey, or capital-like."
+      ]
+    },
+    "stroke_outline": {
+      "label": "Stroke Outline",
+      "description": [
+        "The character of stroke edges: straight, angular, or curved."
+      ]
+    },
+    "textured_fill": {
+      "label": "Textured Fill",
+      "description": [
+        "Texture, grain, or uneven fill inside strokes that gives them a material character."
+      ]
+    },
+    "split_letters": {
+      "label": "Split Letters",
+      "description": [
+        "Intentional cuts or gaps that divide individual letterforms into parts."
+      ]
+    },
+    "horizontal_wobble": {
+      "label": "Horizontal Wobble",
+      "description": [
+        "Variation in slant from letter to letter, creating an informal or playful rhythm."
+      ]
+    },
+    "vertical_wobble": {
+      "label": "Vertical Wobble",
+      "description": [
+        "Letters rising and falling around the baseline, creating a bouncy rhythm."
+      ]
+    },
+    "emotional_description": {
+      "label": "Emotional Description",
+      "description": [
+        "The mood and emotional associations evoked by the lettering style."
+      ]
+    }
+  },
+  "options": {
+    "font_class": {
+      "latin": "Latin",
+      "handwriting": "Handwriting",
+      "deco": "Deco",
+      "symbol": "Symbol"
+    },
+    "serif_type": {
+      "sans_serif": "Sans serif",
+      "serif": "Serif"
+    },
+    "slant": {
+      "upright": "Upright",
+      "slanted": "Slanted"
+    },
+    "a_terminal": {
+      "baseline_parallel": "Baseline parallel",
+      "stroke_perpendicular": "Stroke perpendicular",
+      "other": "Other"
+    },
+    "sans_terminal": {
+      "bevel_up": "Bevel up",
+      "bevel_down": "Bevel down",
+      "tapered": "Tapered",
+      "perpendicular": "Perpendicular",
+      "rounded": "Rounded",
+      "other": "Other"
+    },
+    "sans_terminal_bulge": {},
+    "serif_baseline": {
+      "flat": "Flat",
+      "raised_center": "Raised center",
+      "other": "Other"
+    },
+    "serif_balance": {
+      "balanced": "Balanced",
+      "unbalanced": "Unbalanced"
+    },
+    "serif_transition": {
+      "symmetric": "Symmetric",
+      "asymmetric": "Asymmetric"
+    },
+    "serif_weight": {
+      "thin": "Thin",
+      "thick": "Thick"
+    },
+    "serif_join": {
+      "curved": "Curved",
+      "straight": "Straight",
+      "angular": "Angular"
+    },
+    "serif_end": {
+      "rounded": "Rounded",
+      "square": "Square",
+      "triangular": "Triangular"
+    },
+    "wrapping": {
+      "none": "None",
+      "partial": "Partial",
+      "almost_complete": "Almost complete",
+      "excess": "Excess"
+    },
+    "l_loop": {
+      "open": "Open",
+      "closed": "Closed",
+      "none": "None"
+    },
+    "tool_kind": {
+      "flat_nib": "Flat nib",
+      "pressure_point": "Pressure point",
+      "engraved": "Engraved",
+      "ball": "Ball",
+      "brush": "Brush",
+      "rough": "Rough",
+      "felt_tip": "Felt tip",
+      "wild_brush": "Wild brush",
+      "no_fit": "No fit"
+    },
+    "letterform_shape": {
+      "roman": "Roman",
+      "cursive": "Cursive",
+      "blackletter": "Blackletter",
+      "no_fit": "No fit"
+    },
+    "o_close": {},
+    "a_circle": {
+      "capital_like": "Capital like",
+      "single_storey": "Single storey",
+      "double_storey": "Double storey"
+    },
+    "stroke_outline": {
+      "straight": "Straight",
+      "angular": "Angular",
+      "curved": "Curved"
+    },
+    "textured_fill": {},
+    "split_letters": {},
+    "horizontal_wobble": {},
+    "vertical_wobble": {},
+    "emotional_description": {},
+    "spacing": {
+      "connected": "Connected",
+      "clustered": "Clustered",
+      "separate": "Separate",
+      "separatex2": "Separatex2"
+    },
+    "language": {
+      "english": "English",
+      "vietnamese": "Vietnamese",
+      "japanese": "Japanese",
+      "chinese": "Chinese",
+      "korean": "Korean",
+      "french": "French",
+      "german": "German",
+      "spanish": "Spanish",
+      "portuguese": "Portuguese",
+      "italian": "Italian",
+      "dutch": "Dutch",
+      "polish": "Polish",
+      "czech": "Czech",
+      "turkish": "Turkish",
+      "russian": "Russian",
+      "ukrainian": "Ukrainian",
+      "greek": "Greek",
+      "arabic": "Arabic",
+      "hebrew": "Hebrew",
+      "thai": "Thai"
+    }
+  }
+}
