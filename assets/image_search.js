@@ -69,8 +69,13 @@ async function ensureLoaded() {
     setStatus('Reading manifest...');
     const manifest = await (await fetch('./manifest.json')).json();
     const cfg = manifest.image_search;
-    if (!cfg || !cfg.vectors_file || !cfg.index_file || !cfg.model_url) {
+    if (!cfg || !cfg.vectors_file || !cfg.index_file) {
       setStatus('Image search is not exported yet. Build image vectors in Font Lab first.');
+      state.loading = false;
+      return;
+    }
+    if (!cfg.model_url) {
+      setStatus('No ONNX model configured. Enable "Bundle ONNX model in export" or set an ONNX model (Hugging Face) in Font Lab Settings, then export again.');
       state.loading = false;
       return;
     }
@@ -92,7 +97,10 @@ async function ensureLoaded() {
       setStatus(`Downloading font vectors (${cfg.count.toLocaleString()} entries)...`);
       vecBuf = await (await fetch('./' + cfg.vectors_file)).arrayBuffer();
       setStatus(`Downloading FontRec ONNX (${cfg.model_dtype})...`);
-      modelBuf = await (await fetch('./' + cfg.model_url)).arrayBuffer();
+      const modelFetchUrl = /^https?:\/\//i.test(cfg.model_url) ? cfg.model_url : './' + cfg.model_url;
+      const modelRes = await fetch(modelFetchUrl);
+      if (!modelRes.ok) throw new Error(`Failed to download ONNX model (${modelRes.status})`);
+      modelBuf = await modelRes.arrayBuffer();
       try {
         await idbSet('bundle', { version: cfg.version, model_url: cfg.model_url, index: indexObj, vectors: vecBuf, model: modelBuf });
       } catch {}
