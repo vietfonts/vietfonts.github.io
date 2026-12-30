@@ -62,6 +62,58 @@ function setStatus(msg) {
   if (el) el.textContent = msg;
 }
 
+async function fetchWithProgressAndRetry(url, label, maxAttempts = 3) {
+  let lastErr = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const suffix = attempt > 1 ? ` (retry ${attempt}/${maxAttempts})` : '';
+      setStatus(`Downloading ${label}${suffix}...`);
+      const res = await fetch(url, { mode: 'cors', credentials: 'omit' });
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+      const total = Number(res.headers.get('content-length')) || 0;
+      if (!res.body || typeof res.body.getReader !== 'function') {
+        return await res.arrayBuffer();
+      }
+      const reader = res.body.getReader();
+      const chunks = [];
+      let received = 0;
+      let lastReport = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        received += value.byteLength;
+        const now = performance.now();
+        if (now - lastReport > 200) {
+          lastReport = now;
+          const mb = (received / 1048576).toFixed(1);
+          if (total > 0) {
+            const totalMb = (total / 1048576).toFixed(1);
+            const pct = Math.min(100, Math.round((received * 100) / total));
+            setStatus(`Downloading ${label}${suffix}... ${mb} / ${totalMb} MB (${pct}%)`);
+          } else {
+            setStatus(`Downloading ${label}${suffix}... ${mb} MB`);
+          }
+        }
+      }
+      const out = new Uint8Array(received);
+      let offset = 0;
+      for (const c of chunks) {
+        out.set(c, offset);
+        offset += c.byteLength;
+      }
+      return out.buffer;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxAttempts) {
+        setStatus(`Download interrupted (${err.message}). Retrying (${attempt + 1}/${maxAttempts})...`);
+        await new Promise((r) => setTimeout(r, 1200 * attempt));
+      }
+    }
+  }
+  throw lastErr;
+}
+
 async function ensureLoaded() {
   if (state.loaded || state.loading) return;
   state.loading = true;
@@ -96,11 +148,8 @@ async function ensureLoaded() {
       indexObj = await (await fetch('./' + cfg.index_file)).json();
       setStatus(`Downloading font vectors (${cfg.count.toLocaleString()} entries)...`);
       vecBuf = await (await fetch('./' + cfg.vectors_file)).arrayBuffer();
-      setStatus(`Downloading FontRec ONNX (${cfg.model_dtype})...`);
       const modelFetchUrl = /^https?:\/\//i.test(cfg.model_url) ? cfg.model_url : './' + cfg.model_url;
-      const modelRes = await fetch(modelFetchUrl);
-      if (!modelRes.ok) throw new Error(`Failed to download ONNX model (${modelRes.status})`);
-      modelBuf = await modelRes.arrayBuffer();
+      modelBuf = await fetchWithProgressAndRetry(modelFetchUrl, `FontRec ONNX (${cfg.model_dtype})`);
       try {
         await idbSet('bundle', { version: cfg.version, model_url: cfg.model_url, index: indexObj, vectors: vecBuf, model: modelBuf });
       } catch {}
@@ -131,9 +180,10 @@ async function ensureLoaded() {
     }
 
     setStatus('Initializing ONNX Runtime...');
-    const ortMod = await import('./ort-wasm-simd-threaded.jsep.mjs');
+    const ortMod = await import('./ort.webgpu.min.mjs');
     const ort = ortMod.default || ortMod;
     ort.env.wasm.wasmPaths = './assets/';
+    ort.env.wasm.numThreads = 1;
     state.ort = ort;
     try {
       state.session = await ort.InferenceSession.create(modelBuf, { executionProviders: ['webgpu', 'wasm'] });
