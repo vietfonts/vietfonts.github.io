@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Font Lab · Identify</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./assets/image_search.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="ldmc · Font Lab home"><span>^_^</span>ldmc<span class="brand-name">font lab</span></a>
+    <nav>
+      <a id="tab-browse" class="nav-link" href="./index.html">Browse</a>
+      <a id="tab-find-font" class="nav-link current" href="./identify.html" aria-current="page">Identify</a>
+    </nav>
+  </header>
+  <div class="shell shell-single">
+    <main>
+      <section id="find-font-panel" class="find-font-panel">
+        <div class="ff-head">
+          <div>
+            <h2>Find Font by Image (FontRec ONNX)</h2>
+            <p class="muted" id="ff-status">Loading image model &amp; vector database (cached in IndexedDB)…</p>
+          </div>
+          <div class="ff-actions">
+            <label class="ff-upload-btn"><input id="ff-file" type="file" accept="image/*" hidden>Upload Image (or Paste Ctrl+V)</label>
+            <select id="ff-key-select" aria-label="Vector key"><option value="__all__">All keys (best)</option></select>
+          </div>
+        </div>
+        <div class="ff-workspace">
+          <div class="ff-canvas-wrap">
+            <canvas id="ff-canvas"></canvas>
+            <p class="muted ff-hint" id="ff-hint">Drag on image to crop 1 line of text.</p>
+          </div>
+          <div class="ff-controls">
+            <label>Rotate: <span id="ff-rot-val">0°</span><input id="ff-rot" type="range" min="-180" max="180" step="1" value="0"></label>
+            <div class="ff-btn-row">
+              <button type="button" id="ff-rot-m90">↺ -90°</button>
+              <button type="button" id="ff-rot-p90">↻ +90°</button>
+              <button type="button" id="ff-reset-crop">Reset Crop</button>
+            </div>
+            <div class="ff-mode-row">
+              <label class="ff-check"><input id="ff-thresh-on" type="checkbox"> Use Threshold</label>
+              <label class="ff-check"><input id="ff-color-on" type="checkbox"> Color Picker</label>
+              <button type="button" id="ff-color-swatch" class="ff-color-swatch" title="Click to pick a color from the image" aria-label="Pick color from image"></button>
+            </div>
+            <label><span id="ff-thresh-label">Threshold</span>: <span id="ff-thresh-val">128</span><input id="ff-thresh" type="range" min="0" max="255" step="1" value="128"></label>
+            <label class="ff-check"><input id="ff-invert" type="checkbox"> Invert (light text on dark bg)</label>
+            <div class="ff-preview-box">
+              <div class="muted" style="font-size:12px;margin-bottom:4px;">Processed Line (128px):</div>
+              <canvas id="ff-preview"></canvas>
+            </div>
+            <button type="button" id="ff-search-btn" class="ff-primary-btn" disabled>Find Matching Fonts</button>
+          </div>
+        </div>
+        <div id="ff-results" class="results"></div>
+      </section>
+      <footer>FONT LAB <span>Built from your collection. Made to explore.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

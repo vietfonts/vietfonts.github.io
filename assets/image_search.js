@@ -48,11 +48,16 @@ const state = {
   index: null,
   vectors: null, // Uint16Array (float16)
   img: null,
+  rotCanvas: null,
   rotDeg: 0,
   crop: null, // {x, y, w, h} in rotated image coords
   dragging: false,
   dragStart: null,
   fontMap: null,
+  threshVal: 128,
+  colorRangeVal: 60,
+  pickedColor: { r: 0, g: 0, b: 0 },
+  pickingColor: false,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -220,10 +225,64 @@ function getRotatedCanvas() {
   return c;
 }
 
+function normalizeAngle(deg) {
+  let a = (((deg + 180) % 360) + 360) % 360 - 180;
+  if (a === -180 && deg > 0) a = 180;
+  return a;
+}
+
+function setRotation(deg) {
+  state.rotDeg = normalizeAngle(deg);
+  const slider = $('ff-rot');
+  const valEl = $('ff-rot-val');
+  if (slider) slider.value = String(state.rotDeg);
+  if (valEl) valEl.textContent = state.rotDeg + '°';
+  state.crop = null;
+  drawEditor();
+}
+
+function rgbToHex({ r, g, b }) {
+  return '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
+}
+
+function updateColorSwatch() {
+  const swatch = $('ff-color-swatch');
+  if (!swatch) return;
+  const hex = rgbToHex(state.pickedColor);
+  swatch.style.backgroundColor = hex;
+  swatch.title = `Picked color: ${hex} (click to pick from image)`;
+}
+
+function setPickingColor(active) {
+  state.pickingColor = Boolean(active);
+  const swatch = $('ff-color-swatch');
+  const canvas = $('ff-canvas');
+  const hint = $('ff-hint');
+  if (swatch) swatch.classList.toggle('active', state.pickingColor);
+  if (canvas) canvas.classList.toggle('picking', state.pickingColor);
+  if (hint) {
+    hint.textContent = state.pickingColor
+      ? 'Click on the image to pick a color (Esc to cancel).'
+      : 'Drag on image to crop 1 line of text.';
+  }
+}
+
+function syncThresholdSlider() {
+  const useColor = Boolean($('ff-color-on')?.checked);
+  const labelEl = $('ff-thresh-label');
+  const slider = $('ff-thresh');
+  const valEl = $('ff-thresh-val');
+  const val = useColor ? state.colorRangeVal : state.threshVal;
+  if (labelEl) labelEl.textContent = useColor ? 'Color Range' : 'Threshold';
+  if (slider) slider.value = String(val);
+  if (valEl) valEl.textContent = String(val);
+}
+
 function drawEditor() {
   const rotCanvas = getRotatedCanvas();
   const canvas = $('ff-canvas');
   if (!rotCanvas || !canvas) return;
+  state.rotCanvas = rotCanvas;
   canvas.width = rotCanvas.width;
   canvas.height = rotCanvas.height;
   const ctx = canvas.getContext('2d');
@@ -257,10 +316,26 @@ function getProcessedCropCanvas(rotCanvas) {
   const ctx = out.getContext('2d');
   ctx.drawImage(rotCanvas, c.x, c.y, cw, ch, 0, 0, cw, ch);
 
-  const useThresh = $('ff-thresh-on').checked;
-  const thresh = Number($('ff-thresh').value);
-  const invert = $('ff-invert').checked;
-  if (useThresh || invert) {
+  const useThresh = Boolean($('ff-thresh-on')?.checked);
+  const useColor = Boolean($('ff-color-on')?.checked);
+  const invert = Boolean($('ff-invert')?.checked);
+  if (useColor) {
+    const range = state.colorRangeVal;
+    const { r: pr, g: pg, b: pb } = state.pickedColor;
+    const imgData = ctx.getImageData(0, 0, cw, ch);
+    const d = imgData.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const dr = d[i] - pr;
+      const dg = d[i + 1] - pg;
+      const db = d[i + 2] - pb;
+      const dist = Math.sqrt((dr * dr + dg * dg + db * db) / 3);
+      let lum = dist <= range ? 0 : 255;
+      if (invert) lum = 255 - lum;
+      d[i] = d[i + 1] = d[i + 2] = lum;
+    }
+    ctx.putImageData(imgData, 0, 0);
+  } else if (useThresh || invert) {
+    const thresh = state.threshVal;
     const imgData = ctx.getImageData(0, 0, cw, ch);
     const d = imgData.data;
     for (let i = 0; i < d.length; i += 4) {
@@ -352,8 +427,14 @@ function buildWindows(procCanvas) {
 
 async function runImageSearch() {
   if (!state.loaded || !state.img) return;
-  $('ff-search-btn').disabled = true;
+  const btn = $('ff-search-btn');
+  const defaultLabel = btn.dataset.defaultLabel || btn.textContent || 'Find Matching Fonts';
+  btn.dataset.defaultLabel = defaultLabel;
+  btn.disabled = true;
+  btn.textContent = 'Finding, please wait…';
   setStatus('Embedding cropped line...');
+  // Let the browser paint the loading label before running canvas/ONNX work.
+  await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
   try {
     const rotCanvas = getRotatedCanvas();
     const proc = getProcessedCropCanvas(rotCanvas);
@@ -410,7 +491,8 @@ async function runImageSearch() {
   } catch (err) {
     setStatus('Search error: ' + err.message);
   } finally {
-    $('ff-search-btn').disabled = false;
+    btn.textContent = defaultLabel;
+    btn.disabled = false;
   }
 }
 
@@ -432,31 +514,12 @@ function loadImageFile(file) {
 }
 
 function bindUI() {
-  const tabBrowse = $('tab-browse');
-  const tabFind = $('tab-find-font');
   const panel = $('find-font-panel');
-  const results = $('results');
-  const more = $('more');
-  const status = $('status');
-  if (!tabBrowse || !tabFind || !panel) return;
+  if (!panel) return;
 
-  tabFind.addEventListener('click', () => {
-    tabFind.classList.add('current');
-    tabBrowse.classList.remove('current');
-    panel.hidden = false;
-    results.hidden = true;
-    if (more) more.hidden = true;
-    if (status) status.hidden = true;
-    ensureLoaded();
-  });
-
-  tabBrowse.addEventListener('click', () => {
-    tabBrowse.classList.add('current');
-    tabFind.classList.remove('current');
-    panel.hidden = true;
-    results.hidden = false;
-    if (status) status.hidden = false;
-  });
+  updateColorSwatch();
+  syncThresholdSlider();
+  ensureLoaded();
 
   $('ff-file').addEventListener('change', (e) => loadImageFile(e.target.files?.[0]));
   document.addEventListener('paste', (e) => {
@@ -466,32 +529,65 @@ function bindUI() {
   });
 
   $('ff-rot').addEventListener('input', (e) => {
-    state.rotDeg = Number(e.target.value);
-    $('ff-rot-val').textContent = state.rotDeg + '°';
-    state.crop = null;
-    drawEditor();
+    setRotation(Number(e.target.value));
   });
   $('ff-rot-m90').addEventListener('click', () => {
-    state.rotDeg = ((state.rotDeg - 90 + 180) % 360) - 180;
-    state.crop = null;
-    drawEditor();
+    setRotation(state.rotDeg - 90);
   });
   $('ff-rot-p90').addEventListener('click', () => {
-    state.rotDeg = ((state.rotDeg + 90 + 180) % 360) - 180;
-    state.crop = null;
-    drawEditor();
+    setRotation(state.rotDeg + 90);
   });
   $('ff-reset-crop').addEventListener('click', () => {
     state.crop = null;
     drawEditor();
   });
-  $('ff-thresh-on').addEventListener('change', drawEditor);
+
+  const threshOn = $('ff-thresh-on');
+  const colorOn = $('ff-color-on');
+  threshOn.addEventListener('change', () => {
+    if (threshOn.checked) {
+      if (colorOn) colorOn.checked = false;
+      setPickingColor(false);
+    }
+    syncThresholdSlider();
+    drawEditor();
+  });
+  if (colorOn) {
+    colorOn.addEventListener('change', () => {
+      if (colorOn.checked) {
+        threshOn.checked = false;
+      } else {
+        setPickingColor(false);
+      }
+      syncThresholdSlider();
+      drawEditor();
+    });
+  }
+  const colorSwatch = $('ff-color-swatch');
+  if (colorSwatch) {
+    colorSwatch.addEventListener('click', () => {
+      setPickingColor(!state.pickingColor);
+    });
+  }
+
   $('ff-thresh').addEventListener('input', (e) => {
-    $('ff-thresh-val').textContent = e.target.value;
+    const val = Number(e.target.value);
+    if (colorOn?.checked) {
+      state.colorRangeVal = val;
+    } else {
+      state.threshVal = val;
+    }
+    $('ff-thresh-val').textContent = String(val);
     drawEditor();
   });
   $('ff-invert').addEventListener('change', drawEditor);
   $('ff-search-btn').addEventListener('click', runImageSearch);
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && state.pickingColor) {
+      setPickingColor(false);
+    }
+  });
 
   const canvas = $('ff-canvas');
   const toCoords = (ev) => {
@@ -503,6 +599,23 @@ function bindUI() {
   };
   canvas.addEventListener('mousedown', (ev) => {
     if (!state.img) return;
+    if (state.pickingColor) {
+      const p = toCoords(ev);
+      const src = state.rotCanvas || getRotatedCanvas();
+      if (src) {
+        const px = Math.min(src.width - 1, Math.max(0, Math.floor(p.x)));
+        const py = Math.min(src.height - 1, Math.max(0, Math.floor(p.y)));
+        const data = src.getContext('2d').getImageData(px, py, 1, 1).data;
+        state.pickedColor = { r: data[0], g: data[1], b: data[2] };
+        updateColorSwatch();
+      }
+      setPickingColor(false);
+      if (colorOn) colorOn.checked = true;
+      threshOn.checked = false;
+      syncThresholdSlider();
+      drawEditor();
+      return;
+    }
     state.dragging = true;
     state.dragStart = toCoords(ev);
   });
