@@ -182,7 +182,7 @@ async function ensureLoaded() {
     setStatus('Initializing ONNX Runtime...');
     const ortMod = await import('./ort.webgpu.min.mjs');
     const ort = ortMod.default || ortMod;
-    ort.env.wasm.wasmPaths = './assets/';
+    ort.env.wasm.wasmPaths = new URL('./', import.meta.url).href;
     ort.env.wasm.numThreads = 1;
     state.ort = ort;
     try {
