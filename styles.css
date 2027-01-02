@@ -140,3 +140,5 @@ dialog .dialog-header{margin:-30px -30px 16px;padding:12px 20px;border-bottom:1p
 #ff-preview-dialog .dialog-header { margin: 0; padding: 12px 20px; }
 .ff-preview-dialog-body { padding: 20px; background: #fff; display: flex; justify-content: center; align-items: center; overflow: auto; }
 #ff-preview-dialog-img { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; }
+.ff-download-link { margin-left: 10px; color: var(--accent, #ddff9b); text-decoration: underline; text-underline-offset: 2px; font-size: 12px; }
+.ff-download-link:hover { opacity: .85; }

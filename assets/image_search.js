@@ -489,6 +489,16 @@ function buildWindows(procCanvas) {
   return winList;
 }
 
+function downloadURL(value) {
+  if (typeof value !== 'string' || !value) return null;
+  try {
+    const url = new URL(value);
+    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 async function runImageSearch() {
   if (!state.loaded || !state.img) return;
   const btn = $('ff-search-btn');
@@ -542,13 +552,43 @@ async function runImageSearch() {
       const doc = state.fontMap?.get(fid);
       const card = document.createElement('article');
       card.className = 'card';
-      card.innerHTML = `
-        <div class="card-head">
-          <div><strong>${doc ? doc.name : 'Font #' + fid}</strong> <span class="muted">${doc?.family || ''}</span></div>
-          <span class="badge">${(score * 100).toFixed(1)}%</span>
-        </div>
-        ${doc?.img ? `<img class="preview" loading="lazy" src="./${doc.img}" alt="${doc.name}">` : ''}
-      `;
+      const head = document.createElement('div');
+      head.className = 'card-head';
+      const titleWrap = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = doc ? doc.name : 'Font #' + fid;
+      titleWrap.appendChild(strong);
+      if (doc?.family) {
+        const fam = document.createElement('span');
+        fam.className = 'muted';
+        fam.textContent = ' ' + doc.family;
+        titleWrap.appendChild(fam);
+      }
+      const href = downloadURL(doc?.url);
+      if (href) {
+        const link = document.createElement('a');
+        link.className = 'ff-download-link';
+        link.href = href;
+        link.download = '';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Download';
+        link.setAttribute('aria-label', 'Download ' + (doc?.name || 'Font #' + fid));
+        titleWrap.appendChild(link);
+      }
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = `${(score * 100).toFixed(1)}%`;
+      head.append(titleWrap, badge);
+      card.appendChild(head);
+      if (doc?.img) {
+        const img = document.createElement('img');
+        img.className = 'preview';
+        img.loading = 'lazy';
+        img.src = './' + doc.img;
+        img.alt = doc.name || '';
+        card.appendChild(img);
+      }
       resEl.appendChild(card);
     }
     setStatus(`Found ${top.length} closest fonts (${wins.length} window${wins.length > 1 ? 's' : ''}).`);
