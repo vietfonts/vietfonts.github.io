@@ -58,6 +58,8 @@ const state = {
   colorRangeVal: 60,
   pickedColor: { r: 0, g: 0, b: 0 },
   pickingColor: false,
+  showGrid: false,
+  processedCanvas: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -278,6 +280,47 @@ function syncThresholdSlider() {
   if (valEl) valEl.textContent = String(val);
 }
 
+function setShowGrid(active) {
+  state.showGrid = Boolean(active);
+  const btn = $('ff-grid-toggle');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(state.showGrid));
+    btn.textContent = state.showGrid ? 'Hide Grid' : 'Show Grid';
+  }
+  drawEditor();
+}
+
+function drawGrid(ctx, width, height) {
+  const baseStep = Math.max(24, Math.round(Math.min(width, height) / 10));
+  const stepY = Math.max(16, Math.round((baseStep * 2) / 3)); // 3/2x denser horizontal lines
+  const stepX = Math.max(48, Math.round(baseStep * 3));       // 2/3 fewer vertical lines (1/3 density)
+  const cx = width / 2;
+  const cy = height / 2;
+  const lw = Math.max(1, Math.round(Math.max(width, height) / 500));
+  ctx.save();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+  ctx.lineWidth = lw;
+  ctx.beginPath();
+  for (let x = cx; x < width; x += stepX) {
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+  }
+  for (let x = cx - stepX; x > 0; x -= stepX) {
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+  }
+  for (let y = cy; y < height; y += stepY) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+  for (let y = cy - stepY; y > 0; y -= stepY) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawEditor() {
   const rotCanvas = getRotatedCanvas();
   const canvas = $('ff-canvas');
@@ -302,6 +345,10 @@ function drawEditor() {
   ctx.lineWidth = Math.max(2, Math.round(canvas.width / 300));
   ctx.strokeRect(x, y, w, h);
   ctx.restore();
+
+  if (state.showGrid) {
+    drawGrid(ctx, canvas.width, canvas.height);
+  }
 
   updateProcessedPreview(rotCanvas);
 }
@@ -351,11 +398,28 @@ function getProcessedCropCanvas(rotCanvas) {
 
 function updateProcessedPreview(rotCanvas) {
   const proc = getProcessedCropCanvas(rotCanvas);
+  state.processedCanvas = proc;
   const prev = $('ff-preview');
   const scale = 128 / proc.height;
   prev.height = 128;
   prev.width = Math.max(1, Math.round(proc.width * scale));
   prev.getContext('2d').drawImage(proc, 0, 0, prev.width, 128);
+  const box = $('ff-preview-box');
+  if (box) box.classList.add('has-image');
+  const dlg = $('ff-preview-dialog');
+  const dlgImg = $('ff-preview-dialog-img');
+  if (dlg?.open && dlgImg) {
+    dlgImg.src = proc.toDataURL('image/png');
+  }
+}
+
+function openPreviewDialog() {
+  if (!state.img || !state.processedCanvas) return;
+  const dlg = $('ff-preview-dialog');
+  const dlgImg = $('ff-preview-dialog-img');
+  if (!dlg || !dlgImg) return;
+  dlgImg.src = state.processedCanvas.toDataURL('image/png');
+  if (!dlg.open) dlg.showModal();
 }
 
 function buildWindows(procCanvas) {
@@ -537,10 +601,24 @@ function bindUI() {
   $('ff-rot-p90').addEventListener('click', () => {
     setRotation(state.rotDeg + 90);
   });
+  $('ff-reset-rot')?.addEventListener('click', () => {
+    setRotation(0);
+  });
   $('ff-reset-crop').addEventListener('click', () => {
     state.crop = null;
     drawEditor();
   });
+  $('ff-grid-toggle')?.addEventListener('click', () => {
+    setShowGrid(!state.showGrid);
+  });
+  $('ff-preview-box')?.addEventListener('click', openPreviewDialog);
+  const previewDlg = $('ff-preview-dialog');
+  $('ff-preview-dialog-close')?.addEventListener('click', () => previewDlg?.close());
+  if (previewDlg) {
+    previewDlg.addEventListener('click', (ev) => {
+      if (ev.target === previewDlg) previewDlg.close();
+    });
+  }
 
   const threshOn = $('ff-thresh-on');
   const colorOn = $('ff-color-on');

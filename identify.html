@@ -33,21 +33,23 @@
             <p class="muted ff-hint" id="ff-hint">Drag on image to crop 1 line of text.</p>
           </div>
           <div class="ff-controls">
-            <label>Rotate: <span id="ff-rot-val">0°</span><input id="ff-rot" type="range" min="-180" max="180" step="1" value="0"></label>
+            <label><span>Rotate: <span id="ff-rot-val">0°</span></span><input id="ff-rot" type="range" min="-180" max="180" step="1" value="0"></label>
             <div class="ff-btn-row">
               <button type="button" id="ff-rot-m90">↺ -90°</button>
               <button type="button" id="ff-rot-p90">↻ +90°</button>
+              <button type="button" id="ff-reset-rot">Reset Rotate</button>
               <button type="button" id="ff-reset-crop">Reset Crop</button>
             </div>
             <div class="ff-mode-row">
               <label class="ff-check"><input id="ff-thresh-on" type="checkbox"> Use Threshold</label>
               <label class="ff-check"><input id="ff-color-on" type="checkbox"> Color Picker</label>
               <button type="button" id="ff-color-swatch" class="ff-color-swatch" title="Click to pick a color from the image" aria-label="Pick color from image"></button>
+              <button type="button" id="ff-grid-toggle" class="ff-grid-btn" aria-pressed="false" title="Show or hide alignment grid on preview image">Show Grid</button>
             </div>
-            <label><span id="ff-thresh-label">Threshold</span>: <span id="ff-thresh-val">128</span><input id="ff-thresh" type="range" min="0" max="255" step="1" value="128"></label>
+            <label><span><span id="ff-thresh-label">Threshold</span>: <span id="ff-thresh-val">128</span></span><input id="ff-thresh" type="range" min="0" max="255" step="1" value="128"></label>
             <label class="ff-check"><input id="ff-invert" type="checkbox"> Invert (light text on dark bg)</label>
-            <div class="ff-preview-box">
-              <div class="muted" style="font-size:12px;margin-bottom:4px;">Processed Line (128px):</div>
+            <div class="ff-preview-box" id="ff-preview-box" title="Click to enlarge preprocessed image">
+              <div class="muted" style="font-size:12px;margin-bottom:4px;">Processed Line (128px) — click to zoom:</div>
               <canvas id="ff-preview"></canvas>
             </div>
             <button type="button" id="ff-search-btn" class="ff-primary-btn" disabled>Find Matching Fonts</button>
@@ -58,5 +60,14 @@
       <footer>FONT LAB <span>Built from your collection. Made to explore.</span></footer>
     </main>
   </div>
+  <dialog id="ff-preview-dialog" aria-labelledby="ff-preview-dialog-title">
+    <div class="dialog-header">
+      <h2 id="ff-preview-dialog-title">Preprocessed Image</h2>
+      <button type="button" class="close" id="ff-preview-dialog-close" aria-label="Close">×</button>
+    </div>
+    <div class="ff-preview-dialog-body">
+      <img id="ff-preview-dialog-img" alt="Preprocessed preview">
+    </div>
+  </dialog>
 </body>
 </html>
